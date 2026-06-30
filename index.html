@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>The July 15 Date Unlock</title>
+  <style>
+    :root{
+      --bg1:#160f19;
+      --bg2:#2a1723;
+      --cream:#fff7ef;
+      --muted:rgba(255,247,239,.72);
+      --gold:#f6d38d;
+      --rose:#ff9fb7;
+      --rose2:#d96f8e;
+      --green:#94f0bc;
+      --red:#ff8a8a;
+      --card:rgba(255,247,239,.11);
+      --card2:rgba(255,247,239,.17);
+      --line:rgba(255,247,239,.22);
+      --shadow:0 30px 90px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--cream);
+      background:
+        radial-gradient(circle at 16% 12%, rgba(255,159,183,.32), transparent 28%),
+        radial-gradient(circle at 84% 20%, rgba(246,211,141,.26), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(217,111,142,.22), transparent 36%),
+        linear-gradient(145deg,var(--bg1),var(--bg2));
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.027) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.7), transparent 70%);
+    }
+    .wrap{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding:28px 16px;
+    }
+    .app{
+      width:min(430px,100%);
+      min-height:720px;
+      position:relative;
+      border:1px solid var(--line);
+      border-radius:34px;
+      overflow:hidden;
+      background:linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.045));
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(22px);
+    }
+    .glow{
+      position:absolute;
+      width:280px; height:280px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,159,183,.28), transparent 66%);
+      top:-95px; right:-100px;
+      filter:blur(3px);
+      animation:float 6s ease-in-out infinite;
+    }
+    .glow.two{top:auto; right:auto; bottom:-130px; left:-100px; background:radial-gradient(circle, rgba(246,211,141,.23), transparent 66%); animation-delay:-2s}
+    @keyframes float{50%{transform:translateY(18px) scale(1.04)}}
+    .screen{
+      position:absolute; inset:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:26px;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(12px) scale(.985);
+      transition:opacity .55s ease, transform .55s ease;
+    }
+    .screen.active{opacity:1; pointer-events:auto; transform:none}
+    .topbar{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      position:relative; z-index:2;
+    }
+    .pill{
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 14px;
+      background:rgba(255,255,255,.08);
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+    .icon{
+      width:44px;height:44px;display:grid;place-items:center;border-radius:999px;
+      border:1px solid var(--line); background:rgba(255,255,255,.09); color:var(--cream);
+      box-shadow:0 12px 28px rgba(0,0,0,.18);
+    }
+    .hero{
+      text-align:left;
+      position:relative; z-index:2;
+      margin-top:42px;
+    }
+    h1{
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      font-size:55px;
+      line-height:.93;
+      margin:0 0 18px;
+      letter-spacing:-.05em;
+    }
+    .subtitle{font-size:17px; color:var(--muted); line-height:1.55; margin:0; max-width:330px}
+    .smallnote{font-size:13px; color:rgba(255,247,239,.58); line-height:1.6; margin-top:18px}
+    .card{
+      position:relative; z-index:2;
+      border:1px solid var(--line);
+      background:linear-gradient(160deg, rgba(255,255,255,.15), rgba(255,255,255,.07));
+      border-radius:28px;
+      padding:20px;
+      box-shadow:0 18px 60px rgba(0,0,0,.24);
+    }
+    .progressLine{height:8px; border-radius:99px; background:rgba(255,247,239,.13); overflow:hidden; margin:14px 0 0}
+    .progressFill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,var(--rose),var(--gold)); transition:width .4s ease}
+    .qCounter{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,247,239,.62); margin-bottom:12px}
+    .question{
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      font-size:31px; line-height:1.05; letter-spacing:-.035em; margin:0 0 20px;
+    }
+    .answers{display:grid; gap:12px; margin-top:16px}
+    button{
+      font:inherit;
+      border:0;
+      cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .answer{
+      width:100%; text-align:left;
+      padding:17px 17px;
+      border-radius:20px;
+      border:1px solid rgba(255,247,239,.22);
+      background:rgba(255,247,239,.1);
+      color:var(--cream);
+      font-weight:650;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .answer:hover{transform:translateY(-2px); background:rgba(255,247,239,.15)}
+    .answer.correct{border-color:rgba(148,240,188,.85); background:rgba(148,240,188,.16)}
+    .answer.wrong{border-color:rgba(255,138,138,.78); background:rgba(255,138,138,.16); animation:shake .26s ease}
+    @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+    .feedback{
+      min-height:26px;
+      margin-top:14px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .mainBtn{
+      width:100%;
+      margin-top:20px;
+      padding:17px 18px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--rose2),#b84b66);
+      color:#fff;
+      font-weight:800;
+      box-shadow:0 18px 42px rgba(217,111,142,.28);
+      transition:transform .18s ease, filter .18s ease;
+    }
+    .mainBtn:hover{transform:translateY(-2px); filter:brightness(1.05)}
+    .ghostBtn{
+      background:transparent; color:var(--muted); margin-top:12px; width:100%; padding:12px;
+    }
+    .ticket{
+      margin-top:28px;
+      border:1px solid rgba(246,211,141,.42);
+      background:
+        radial-gradient(circle at 0% 50%, transparent 16px, rgba(255,247,239,.13) 17px),
+        radial-gradient(circle at 100% 50%, transparent 16px, rgba(255,247,239,.13) 17px),
+        linear-gradient(160deg, rgba(246,211,141,.22), rgba(255,159,183,.13));
+      border-radius:30px;
+      padding:24px;
+      position:relative;
+      overflow:hidden;
+    }
+    .ticket:before{
+      content:""; position:absolute; left:24px; right:24px; top:50%; border-top:1px dashed rgba(255,247,239,.28);
+    }
+    .ticketTop{padding-bottom:32px}
+    .ticketBottom{padding-top:28px; display:flex; justify-content:space-between; align-items:end; gap:16px}
+    .label{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,247,239,.58); margin-bottom:8px}
+    .ticketTitle{font-family:ui-serif, Georgia, serif; font-size:42px; line-height:.95; letter-spacing:-.04em; margin:0}
+    .dateBig{font-weight:900; font-size:22px}
+    .stamp{border:1px solid rgba(255,247,239,.3); border-radius:16px; padding:10px 12px; transform:rotate(-6deg); color:var(--gold); font-weight:900; letter-spacing:.12em}
+    .confetti{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+    .confetti i{position:absolute; width:8px; height:14px; background:var(--gold); top:-20px; opacity:0; animation:fall 1.7s ease-in forwards}
+    .confetti i:nth-child(2n){background:var(--rose)}
+    .confetti i:nth-child(3n){background:var(--cream)}
+    @keyframes fall{0%{opacity:1; transform:translateY(-30px) rotate(0)}100%{opacity:0; transform:translateY(780px) rotate(520deg)}}
+    .heartRain span{position:absolute; color:rgba(255,247,239,.25); font-size:18px; animation:rise 5s linear infinite; bottom:-30px}
+    @keyframes rise{to{transform:translateY(-760px) rotate(22deg); opacity:0}}
+    .footerText{text-align:center; color:rgba(255,247,239,.48); font-size:12px; margin-top:14px}
+    @media(max-width:380px){
+      .app{min-height:690px; border-radius:26px}
+      .screen{padding:22px}
+      h1{font-size:48px}
+      .question{font-size:27px}
+      .ticketTitle{font-size:37px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="app" aria-live="polite">
+      <div class="glow"></div><div class="glow two"></div>
+      <div class="heartRain" id="heartRain"></div>
+      <div class="confetti" id="confetti"></div>
+
+      <section class="screen active" id="startScreen">
+        <div class="topbar">
+          <div class="icon">♡</div>
+          <div class="pill">July 15 unlock</div>
+          <div class="icon">✦</div>
+        </div>
+        <div class="hero">
+          <h1>Only she can unlock this.</h1>
+          <p class="subtitle">Seven little questions. Seven memories. One date waiting at the end.</p>
+          <p class="smallnote">No pressure. But the prize is extremely serious.</p>
+        </div>
+        <div class="card">
+          <div class="label">Mini game</div>
+          <p class="subtitle">Answer every question correctly to reveal your July 15 prize.</p>
+          <button class="mainBtn" id="startBtn">start the game</button>
+          <div class="footerText">Made with way too much love.</div>
+        </div>
+      </section>
+
+      <section class="screen" id="quizScreen">
+        <div class="topbar">
+          <div class="icon">♡</div>
+          <div class="pill" id="topPill">Question 1 / 7</div>
+          <div class="icon">?</div>
+        </div>
+        <div class="hero">
+          <div class="qCounter" id="qCounter">Question 1 / 7</div>
+          <h2 class="question" id="questionText"></h2>
+          <div class="progressLine"><div class="progressFill" id="progressFill"></div></div>
+        </div>
+        <div class="card">
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="winScreen">
+        <div class="topbar">
+          <div class="icon">🏆</div>
+          <div class="pill">Unlocked</div>
+          <div class="icon">♡</div>
+        </div>
+        <div class="hero">
+          <h1>You won a date.</h1>
+          <p class="subtitle">All seven answers were correct. The prize is officially yours.</p>
+        </div>
+        <div class="ticket" id="ticket">
+          <div class="ticketTop">
+            <div class="label">Official date ticket</div>
+            <p class="ticketTitle">July 15</p>
+          </div>
+          <div class="ticketBottom">
+            <div>
+              <div class="label">Winner</div>
+              <div class="dateBig">Dandi</div>
+            </div>
+            <div class="stamp">CLAIMED</div>
+          </div>
+        </div>
+        <div class="card">
+          <p class="subtitle">Dress cute. I will handle the rest. ❤️</p>
+          <button class="mainBtn" id="againBtn">play again</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "When was our first date?",
+        options: ["24.10.2025", "25.10.2025"],
+        correct: "24.10.2025"
+      },
+      {
+        question: "Who said ‘I love you’ first?",
+        options: ["Konni", "Dandi"],
+        correct: "Konni"
+      },
+      {
+        question: "When did we make it official?",
+        options: ["19.12.2025", "20.12.2025"],
+        correct: "19.12.2025"
+      },
+      {
+        question: "Who is way better at mini golf?",
+        options: ["Konni", "Dandi"],
+        correct: "Konni"
+      },
+      {
+        question: "Who is better at most other games...?",
+        options: ["Dandi", "Konni"],
+        correct: "Dandi"
+      },
+      {
+        question: "After Konni asked for your number, what was one reaction?",
+        options: ["weird", "Of course you can have it!"],
+        correct: "weird"
+      },
+      {
+        question: "Who is the most beautiful person in the universe?",
+        options: ["Dandi", "Konni"],
+        correct: "Dandi"
+      }
+    ];
+
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const winScreen = document.getElementById('winScreen');
+    const startBtn = document.getElementById('startBtn');
+    const againBtn = document.getElementById('againBtn');
+    const questionText = document.getElementById('questionText');
+    const answers = document.getElementById('answers');
+    const feedback = document.getElementById('feedback');
+    const qCounter = document.getElementById('qCounter');
+    const topPill = document.getElementById('topPill');
+    const progressFill = document.getElementById('progressFill');
+    const confetti = document.getElementById('confetti');
+    const heartRain = document.getElementById('heartRain');
+
+    let current = 0;
+    let locked = false;
+
+    function show(screen){
+      [startScreen, quizScreen, winScreen].forEach(s => s.classList.remove('active'));
+      screen.classList.add('active');
+    }
+
+    function shuffle(arr){
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function loadQuestion(){
+      locked = false;
+      feedback.textContent = "";
+      const q = questions[current];
+      questionText.textContent = q.question;
+      qCounter.textContent = `Question ${current + 1} / ${questions.length}`;
+      topPill.textContent = `Question ${current + 1} / ${questions.length}`;
+      progressFill.style.width = `${(current / questions.length) * 100}%`;
+      answers.innerHTML = "";
+
+      shuffle(q.options).forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'answer';
+        btn.innerHTML = `<span>${option}</span><span>♡</span>`;
+        btn.addEventListener('click', () => chooseAnswer(btn, option));
+        answers.appendChild(btn);
+      });
+    }
+
+    function chooseAnswer(btn, option){
+      if(locked) return;
+      const q = questions[current];
+      if(option === q.correct){
+        locked = true;
+        btn.classList.add('correct');
+        feedback.textContent = "Correct. Obviously. ❤️";
+        progressFill.style.width = `${((current + 1) / questions.length) * 100}%`;
+        setTimeout(() => {
+          current++;
+          if(current >= questions.length){
+            show(winScreen);
+            launchConfetti();
+          } else {
+            loadQuestion();
+          }
+        }, 850);
+      } else {
+        btn.classList.add('wrong');
+        feedback.textContent = "Not quite. Try again, love.";
+        setTimeout(() => btn.classList.remove('wrong'), 500);
+      }
+    }
+
+    function launchConfetti(){
+      confetti.innerHTML = "";
+      for(let i=0;i<70;i++){
+        const piece = document.createElement('i');
+        piece.style.left = Math.random()*100 + '%';
+        piece.style.animationDelay = Math.random()*0.65 + 's';
+        piece.style.transform = `rotate(${Math.random()*180}deg)`;
+        confetti.appendChild(piece);
+      }
+      setTimeout(() => confetti.innerHTML = "", 2600);
+    }
+
+    function makeHearts(){
+      for(let i=0;i<18;i++){
+        const h = document.createElement('span');
+        h.textContent = '♡';
+        h.style.left = Math.random()*100 + '%';
+        h.style.animationDelay = Math.random()*5 + 's';
+        h.style.animationDuration = (4.5 + Math.random()*3.5) + 's';
+        heartRain.appendChild(h);
+      }
+    }
+
+    startBtn.addEventListener('click', () => {
+      current = 0;
+      show(quizScreen);
+      loadQuestion();
+    });
+    againBtn.addEventListener('click', () => {
+      current = 0;
+      show(startScreen);
+    });
+    document.getElementById('ticket').addEventListener('click', launchConfetti);
+    makeHearts();
+  </script>
+</body>
+</html>
